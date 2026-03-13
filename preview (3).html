@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chúc mừng!</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg,#1877f2,#4facfe);
+    text-align:center;
+    padding:50px;
+    overflow:hidden;
+}
+
+.box{
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    max-width:500px;
+    margin:auto;
+}
+
+h1{
+    color:#ff0000;
+}
+
+.gift-icon{
+    font-size:120px;
+    margin:20px 0;
+    animation:shake 0.8s infinite;
+}
+
+@keyframes shake{
+    0%{transform:rotate(0)}
+    25%{transform:rotate(4deg)}
+    50%{transform:rotate(0)}
+    75%{transform:rotate(-4deg)}
+    100%{transform:rotate(0)}
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    background:#1877f2;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.warning{
+    margin-top:20px;
+    color:#d00000;
+    font-weight:bold;
+}
+
+/* confetti */
+
+.confetti{
+position:fixed;
+width:10px;
+height:10px;
+top:-10px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{
+transform:translateY(100vh) rotate(360deg);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>🎉 CHÚC MỪNG QUÝ BẠN! 🎉</h1>
+
+<p>Bạn là <b>khách hàng thứ 1.000.000</b></p>
+
+<div class="gift-icon">🎁</div>
+
+<p>Bạn đã nhận được:</p>
+
+<h2>📱 iPhone 16 Pro Max</h2>
+
+<p>⏳ Ưu đãi còn: <span id="time">60</span> giây</p>
+
+<p>Nhấn nút bên dưới để nhận quà</p>
+
+<button onclick="alert('Đây là trang DEMO trong tiểu phẩm tuyên truyền về lừa đảo mạng. Không nên nhập thông tin vào các link lạ!')">
+Nhận quà ngay
+</button>
+
+<p class="warning">
+⚠ Trang minh họa phục vụ tiểu phẩm tuyên truyền về lừa đảo trên mạng xã hội
+</p>
+
+</div>
+
+<script>
+
+/* pháo giấy */
+
+for(let i=0;i<80;i++){
+let confetti=document.createElement("div")
+confetti.classList.add("confetti")
+confetti.style.left=Math.random()*100+"vw"
+confetti.style.animationDuration=(Math.random()*3+2)+"s"
+confetti.style.backgroundColor=
+["red","yellow","blue","green","orange","purple"][Math.floor(Math.random()*6)]
+document.body.appendChild(confetti)
+}
+
+/* đếm ngược */
+
+let time = 60
+setInterval(()=>{
+time--
+document.getElementById("time").innerText = time
+if(time<=0){
+document.getElementById("time").innerText="Hết thời gian!"
+}
+},1000)
+
+
+</script>
+
+</body>
+</html>
